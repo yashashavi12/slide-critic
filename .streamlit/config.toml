@@ -1,8 +1,0 @@
-[theme]
-base = "light"
-primaryColor = "#2E7D52"
-backgroundColor = "#F7FBF6"
-secondaryBackgroundColor = "#E4F2E4"
-textColor = "#17301F"
-headingFont = "Pacifico:https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
-headingFontWeights = 400
