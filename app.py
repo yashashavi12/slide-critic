@@ -2,7 +2,9 @@ import streamlit as st
 from pptx import Presentation
 from google import genai
 
+st.set_page_config(page_title="Slide Critic", page_icon="🎯")
 st.title("Slide Critic")
+st.caption("Clearer slides, more confident presentations.")
 key = st.sidebar.text_input("Gemini API key", type="password")
 file = st.file_uploader("Upload a PowerPoint", type="pptx")
 
@@ -16,7 +18,10 @@ if file:
         slides.append((text, sizes))
 
     total = sum(len(t.split()) for t, _ in slides)
-    st.metric("Rough speaking time if read aloud (min)", round(total / 130, 1))
+    a, b, c = st.columns(3)
+    a.metric("Slides", len(slides))
+    b.metric("Crowded slides", sum(len(t.split()) > 40 for t, _ in slides))
+    c.metric("Minutes to read aloud", round(total / 130, 1))
 
     for i, (text, sizes) in enumerate(slides, 1):
         words = len(text.split())
@@ -46,6 +51,4 @@ if file:
                     st.write(reply.text)
                 except Exception as e:
                     st.error(f"Error: {e}")
-
-
         
